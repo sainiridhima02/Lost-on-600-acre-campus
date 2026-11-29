@@ -2,7 +2,7 @@
 
 from flask import Flask, render_template, request, redirect, url_for, abort
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder="Templates", static_folder="Static")
 
 items = [
     {
