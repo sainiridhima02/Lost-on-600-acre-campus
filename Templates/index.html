@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFind | Lost & Found Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 20px;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #bfdbfe;
+        }
+
+        .hero {
+            background: #dbeafe;
+            padding: 55px 8%;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin: 0 0 14px;
+        }
+
+        .hero p {
+            line-height: 1.7;
+            color: #475569;
+            max-width: 580px;
+        }
+
+        
+           .button {
+    display: inline-block;
+    padding: 14px 22px;
+    background: #1d4ed8;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.2s ease;
+}
+
+.button:hover {
+    background: #1e40af;
+}
+
+        .button:hover {
+            background: #1d4ed8;
+        }
+
+        .secondary {
+            background: #172554;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 90%;
+            margin: 32px auto;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 16px #17255412;
+            min-width: 0;
+        }
+
+        .panel h2 {
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 7px;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font: inherit;
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #93c5fd;
+            border-color: #2563eb;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        
+            .search {
+    margin: 15px 0 20px;
+    padding: 15px;
+    border: 2px solid #2563eb;
+    border-radius: 10px;
+    background: #eff6ff;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.search:focus {
+    outline: 3px solid #bfdbfe;
+    border-color: #1d4ed8;
+    background: white;
+}
+
+        .item-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .item-card h3 {
+            margin: 0 0 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .Lost {
+            color: #b91c1c;
+            background: #fee2e2;
+        }
+
+        .Found {
+            color: #166534;
+            background: #dcfce7;
+        }
+
+        .details {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .empty-message {
+            color: #64748b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            background: #172554;
+            color: #e2e8f0;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 760px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            header {
+                padding: 20px 5%;
+            }
+
+            .container {
+                width: 92%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>CampusFind</h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#items">Browse Items</a>
+        <a href="#report">Report Lost Item</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Lost something? Let's find it.</h1>
+
+    <p>
+        CampusFind helps students report lost belongings
+        and share information about items found on campus.
+        Together, we can reunite people with their belongings.
+    </p>
+
+    <a class="button" href="#report">Report Lost Item</a>
+    <a class="button secondary" href="#items">Browse Items</a>
+</section>
+
+<main class="container">
+    <div class="layout">
+
+        <section class="panel" id="report">
+            <h2>Report an Item</h2>
+            <p>Enter the details of the lost or found item.</p>
+
+            <form method="POST" action="{{ url_for('home') }}">
+                <label for="name">Item Name</label>
+                <input
+                    id="name"
+                    type="text"
+                    name="name"
+                    maxlength="80"
+                    placeholder="e.g. Black wallet"
+                    required
+                >
+
+                <label for="status">Report Type</label>
+                <select id="status" name="status" required>
+                    <option value="Lost">I lost an item</option>
+                    <option value="Found">I found an item</option>
+                </select>
+
+                <label for="location">Location</label>
+                <input
+                    id="location"
+                    type="text"
+                    name="location"
+                    maxlength="100"
+                    placeholder="e.g. Library"
+                    required
+                >
+
+                <label for="date">Date</label>
+                <input
+                    id="date"
+                    type="date"
+                    name="date"
+                    required
+                >
+
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="3"
+                    maxlength="300"
+                    placeholder="Describe the item..."
+                    required
+                ></textarea>
+
+                <button class="button submit-btn" type="submit">
+                    Submit Report
+                </button>
+            </form>
+        </section>
+
+        <section class="panel" id="items">
+            <h2>Recent Reports</h2>
+
+            <input
+                class="search"
+                id="search"
+                type="search"
+                placeholder="Search by name, status or location..."
+                aria-label="Search reports"
+            >
+
+            <div id="item-list">
+                {% for item in items %}
+                <article class="item-card">
+                    <h3>{{ item.name }}</h3>
+
+                    <span class="badge {{ item.status }}">
+                        {{ item.status }}
+                    </span>
+
+                    <p class="details">
+                        Location: {{ item.location }}<br>
+                        Date: {{ item.date }}<br>
+                        {{ item.description }}
+                    </p>
+                    {% if item.status == "Found" %}
+    <a class="button" href="{{ url_for('claim_item', item_id=item.id) }}">
+        Claim This Item
+    </a>
+{% endif %}
+                </article>
+                {% endfor %}
+            </div>
+
+            <p class="empty-message" id="no-results" hidden>
+                No matching items found.
+            </p>
+        </section>
+
+    </div>
+</main>
+
+<footer>
+    <strong>CampusFind</strong>
+    <p>Helping students find their lost belongings.</p>
+    <p>CSE 111 Mini Project</p>
+</footer>
+
+<script>
+    const searchInput = document.getElementById("search");
+    const cards = document.querySelectorAll(".item-card");
+    const noResults = document.getElementById("no-results");
+
+    searchInput.addEventListener("input", function () {
+        const query = searchInput.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        cards.forEach(function (card) {
+            const matches = card.textContent
+                .toLowerCase()
+                .includes(query);
+
+            card.hidden = !matches;
+
+            if (matches) {
+                visibleCount++;
+            }
+        });
+
+        noResults.hidden = visibleCount > 0;
+    });
+</script>
+
+</body>
+</html>
